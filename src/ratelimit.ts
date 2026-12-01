@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { chmodSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { PolicyError } from "./errors.ts";
@@ -6,7 +7,7 @@ const WINDOW_MS = 60 * 60 * 1000;
 
 function stateFileName(name: string): string {
   const safe = name.replace(/[^A-Za-z0-9._-]/g, "_");
-  const hash = new Bun.CryptoHasher("sha256").update(name).digest("hex").slice(0, 8);
+  const hash = createHash("sha256").update(name).digest("hex").slice(0, 8);
   return `${safe}-${hash}.json`;
 }
 
@@ -19,12 +20,12 @@ export class RateLimiter {
   readonly file: string;
   #sends: number[] = [];
 
-  constructor(
-    readonly limit: number,
-    stateDir: string,
-    accountName: string,
-    private readonly now: () => number = Date.now,
-  ) {
+  readonly limit: number;
+  private readonly now: () => number;
+
+  constructor(limit: number, stateDir: string, accountName: string, now: () => number = Date.now) {
+    this.limit = limit;
+    this.now = now;
     this.file = join(stateDir, stateFileName(accountName));
   }
 

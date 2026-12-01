@@ -5,6 +5,7 @@ bun install --frozen-lockfile
 bun run check   # tsc + oxlint + oxfmt --check
 bun test
 bun run smoke   # packs the package, installs the tarball into an empty project, starts it
+bun run smoke:node   # starts the source on Node's native TypeScript support
 ```
 
 ## Commits and pull requests
