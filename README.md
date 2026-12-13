@@ -1,6 +1,6 @@
 # jmap-mcp
 
-A small MCP server (stdio, Bun) for **one** JMAP mail account (RFC 8620, RFC 8621 incl. submission).
+A small MCP server (stdio, Bun or Node.js) for **one** JMAP mail account (RFC 8620, RFC 8621 incl. submission).
 It is written to be read in an afternoon: about 3,100 lines of TypeScript, three runtime dependencies
 (`@modelcontextprotocol/server`, `zod`, `htmlparser2`), no JMAP client library.
 
@@ -43,11 +43,23 @@ Incoming mail is hostile input. The goal: a prompt injection in a mail cannot do
 
 ## Install and start
 
+With Bun (no build step):
+
 ```jsonc
 "command": ["bunx", "@timootten/jmap-mcp@0.1.2"]
 ```
 
-The package ships TypeScript (`bin` points at `src/index.ts` with a `#!/usr/bin/env bun` shebang). Bun runs it directly, no build step. Pin an exact version.
+With Node.js 23.6+ (no build step, native TypeScript support), from a checkout or any path outside
+`node_modules`:
+
+```jsonc
+"command": ["node", "/abs/path/to/jmap-mcp/src/index.ts"]
+```
+
+The package ships TypeScript (`bin` points at `src/index.ts` with a `#!/usr/bin/env bun` shebang), so
+Bun runs it directly and Node runs it with native TypeScript support. Pin an exact version. Node does
+not type-strip files inside `node_modules`, so an npm-installed copy needs a loader
+(`npx tsx src/index.ts`, Node 20+) or a path outside `node_modules`.
 
 ## Environment variables
 
